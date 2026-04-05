@@ -1,0 +1,59 @@
+@model TimeKeeper.Models.TimeEntry
+@{
+    ViewData["Title"] = "Edit Time Entry";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-pencil me-2"></i>Edit Time Entry</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="mb-3">
+                        <label asp-for="EmployeeId" class="form-label fw-semibold">Employee</label>
+                        <select asp-for="EmployeeId" asp-items="ViewBag.Employees" class="form-select">
+                            <option value="">-- Select Employee --</option>
+                        </select>
+                        <span asp-validation-for="EmployeeId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ClockIn" class="form-label fw-semibold">Clock In</label>
+                        <input asp-for="ClockIn" type="datetime-local" class="form-control"
+                               value="@Model.ClockIn.ToString("yyyy-MM-ddTHH:mm")" />
+                        <span asp-validation-for="ClockIn" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ClockOut" class="form-label fw-semibold">Clock Out</label>
+                        <input asp-for="ClockOut" type="datetime-local" class="form-control"
+                               value="@(Model.ClockOut.HasValue ? Model.ClockOut.Value.ToString("yyyy-MM-ddTHH:mm") : "")" />
+                        <span asp-validation-for="ClockOut" class="text-danger small"></span>
+                        <div class="form-text">Leave blank if employee is still clocked in.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Notes" class="form-label fw-semibold">Notes</label>
+                        <textarea asp-for="Notes" class="form-control" rows="2"></textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save me-1"></i> Save Changes
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

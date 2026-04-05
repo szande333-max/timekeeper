@@ -1,0 +1,56 @@
+@{
+    ViewData["Title"] = "Clock In";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0"><i class="bi bi-box-arrow-in-right me-2"></i>Clock In</h4>
+            </div>
+            <div class="card-body">
+                <form asp-controller="TimeEntries" asp-action="ClockIn" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Employee</label>
+                        <select name="employeeId" class="form-select form-select-lg" required>
+                            <option value="">-- Select Employee --</option>
+                            @foreach (SelectListItem item in ViewBag.Employees)
+                            {
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Notes (optional)</label>
+                        <textarea name="notes" class="form-control" rows="2" placeholder="e.g. Project A shift"></textarea>
+                    </div>
+
+                    <div class="mb-3 text-muted small">
+                        Clock-in time will be recorded as: <strong id="now-time"></strong>
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-lg w-100">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Clock In Now
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="mt-3 text-center">
+            <a asp-controller="Dashboard" asp-action="Index" class="text-secondary">
+                <i class="bi bi-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    function tick() {
+        document.getElementById('now-time').textContent = new Date().toLocaleTimeString();
+    }
+    tick(); setInterval(tick, 1000);
+</script>
+}

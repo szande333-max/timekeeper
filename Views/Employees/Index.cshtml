@@ -1,0 +1,81 @@
+@model IEnumerable<TimeKeeper.Models.Employee>
+@{
+    ViewData["Title"] = "Employees";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0"><i class="bi bi-people me-2"></i>Employees</h3>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-person-plus me-1"></i> Add Employee
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No employees yet. <a asp-action="Create">Add the first employee</a>.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover bg-white rounded shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Barcode ID</th>
+                    <th>Total Entries</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var emp in Model)
+                {
+                    var isIn = emp.TimeEntries.Any(t => t.ClockOut == null);
+                    <tr>
+                        <td class="fw-semibold">
+                            <a asp-action="Details" asp-route-id="@emp.Id" class="text-decoration-none">
+                                @emp.FullName
+                            </a>
+                        </td>
+                        <td>@emp.Department</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(emp.BarcodeId))
+                            {
+                                <span class="badge bg-dark font-monospace">@emp.BarcodeId</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted small">—</span>
+                            }
+                        </td>
+                        <td>@emp.TimeEntries.Count</td>
+                        <td>
+                            @if (isIn)
+                            {
+                                <span class="badge badge-open">Clocked In</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Out</span>
+                            }
+                        </td>
+                        <td class="text-nowrap">
+                            <a asp-action="Details" asp-route-id="@emp.Id" class="btn btn-sm btn-outline-info me-1">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@emp.Id" class="btn btn-sm btn-outline-primary me-1">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@emp.Id" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
